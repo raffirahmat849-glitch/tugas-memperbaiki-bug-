@@ -1,0 +1,394 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Data Mahasiswa</title>
+    <style>
+        :root {
+            --bg: #eff4ff;
+            --surface: #ffffff;
+            --accent: #0f5c9e;
+            --accent-soft: #4a8ed8;
+            --success: #1f8a5f;
+            --warning: #f08c00;
+            --border: #d7e2f0;
+            --text: #1f2937;
+            --muted: #64748b;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: linear-gradient(180deg, #f8fbff 0%, #eff4ff 100%);
+            color: var(--text);
+        }
+        .page-wrapper {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid rgba(15, 92, 158, 0.12);
+            border-radius: 20px;
+            box-shadow: 0 18px 40px rgba(15, 92, 158, 0.08);
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+        h1, h2 {
+            margin: 0 0 18px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        h1 {
+            font-size: clamp(1.8rem, 2.4vw, 2.4rem);
+        }
+        h2 {
+            font-size: 1.25rem;
+            color: #0f4b7a;
+        }
+        .form-grid {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: 1fr;
+        }
+        @media (min-width: 720px) {
+            .form-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .form-grid-full {
+                grid-column: 1 / -1;
+            }
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--muted);
+        }
+        input, textarea, select {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 1rem;
+            background: #fff;
+            color: var(--text);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--accent-soft);
+            box-shadow: 0 0 0 4px rgba(74, 142, 216, 0.12);
+            outline: none;
+        }
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        .radios {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .radio-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            color: var(--text);
+        }
+        .radio-item input {
+            accent-color: var(--accent);
+        }
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            margin-top: 22px;
+        }
+        button, .icon-button {
+            border: none;
+            border-radius: 999px;
+            padding: 12px 18px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+        }
+        button:hover, .icon-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 22px rgba(15, 92, 158, 0.12);
+        }
+        button:active, .icon-button:active {
+            transform: translateY(0);
+        }
+        button[type="submit"] {
+            background: var(--accent);
+            color: #fff;
+        }
+        button[type="reset"] {
+            background: var(--warning);
+            color: #fff;
+        }
+        .icon-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            padding: 0;
+            background: rgba(15, 92, 158, 0.08);
+            color: var(--accent);
+        }
+        .icon-button.delete {
+            color: #d04444;
+            background: rgba(208, 68, 68, 0.1);
+        }
+        .table-wrap {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+        th, td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: left;
+        }
+        th {
+            color: var(--accent);
+            font-size: 0.95rem;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            background: rgba(15, 92, 158, 0.04);
+        }
+        tbody tr:nth-child(even) {
+            background: #f8fbff;
+        }
+        tbody tr:hover {
+            background: #eef6ff;
+        }
+        .td-center {
+            text-align: center;
+        }
+        .placeholder {
+            color: var(--muted);
+            padding: 22px 12px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <h1>Form Data Mahasiswa</h1>
+        <div class="card">
+            <form id="formMahasiswa">
+                <div class="form-grid">
+                    <div>
+                        <label for="nim">NIM</label>
+                        <input type="text" id="nim" autocomplete="off" required>
+                    </div>
+                    <div>
+                        <label for="nama">Nama</label>
+                        <input type="text" id="nama" autocomplete="off" required>
+                    </div>
+                    <div class="form-grid-full">
+                        <label for="alamat">Alamat</label>
+                        <textarea id="alamat" placeholder="Masukkan alamat lengkap"></textarea>
+                    </div>
+                    <div class="form-grid-full">
+                        <label>Jenis Kelamin</label>
+                        <div class="radios">
+                            <label class="radio-item"><input type="radio" name="jk" value="Pria">Pria</label>
+                            <label class="radio-item"><input type="radio" name="jk" value="Wanita">Wanita</label>
+                        </div>
+                    </div>
+                    <div>
+                        <label>Tanggal Lahir</label>
+                        <div style="display:grid; gap:12px; grid-template-columns: 1fr 1.4fr 1fr;">
+                            <select id="tanggal"></select>
+                            <select id="bulan"></select>
+                            <select id="tahun"></select>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="password">Password</label>
+                        <input type="password" id="password" autocomplete="new-password" placeholder="Masukkan password">
+                    </div>
+                </div>
+                <div class="actions">
+                    <button type="submit">Submit</button>
+                    <button type="reset">Reset</button>
+                </div>
+            </form>
+        </div>
+
+        <h2>Data Mahasiswa</h2>
+        <div class="card table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>NIM</th>
+                        <th>Nama</th>
+                        <th>Alamat</th>
+                        <th>JK</th>
+                        <th>TTL</th>
+                        <th>Password</th>
+                        <th class="td-center">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <tr class="placeholder-row">
+                        <td colspan="7" class="placeholder">Belum ada data. Silakan isi form dan tekan Submit.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById("formMahasiswa");
+        const tableBody = document.getElementById("tableBody");
+        const tanggalSelect = document.getElementById("tanggal");
+        const bulanSelect = document.getElementById("bulan");
+        const tahunSelect = document.getElementById("tahun");
+
+        const bulanOptions = [
+            { value: "01", label: "Januari" },
+            { value: "02", label: "Februari" },
+            { value: "03", label: "Maret" },
+            { value: "04", label: "April" },
+            { value: "05", label: "Mei" },
+            { value: "06", label: "Juni" },
+            { value: "07", label: "Juli" },
+            { value: "08", label: "Agustus" },
+            { value: "09", label: "September" },
+            { value: "10", label: "Oktober" },
+            { value: "11", label: "November" },
+            { value: "12", label: "Desember" }
+        ];
+
+        for (let i = 1; i <= 31; i++) {
+            const day = String(i).padStart(2, "0");
+            tanggalSelect.innerHTML += `<option value="${day}">${day}</option>`;
+        }
+
+        bulanOptions.forEach(item => {
+            bulanSelect.innerHTML += `<option value="${item.value}">${item.label}</option>`;
+        });
+
+        for (let i = 1990; i <= new Date().getFullYear(); i++) {
+            tahunSelect.innerHTML += `<option value="${i}">${i}</option>`;
+        }
+
+        function refreshPlaceholder() {
+            const hasRow = tableBody.querySelector("tr:not(.placeholder-row)");
+            const placeholder = tableBody.querySelector(".placeholder-row");
+            if (hasRow) {
+                placeholder?.remove();
+            } else if (!placeholder) {
+                tableBody.innerHTML = `
+                    <tr class="placeholder-row">
+                        <td colspan="7" class="placeholder">Belum ada data. Silakan isi form dan tekan Submit.</td>
+                    </tr>`;
+            }
+        }
+
+        function getSelectedGender() {
+            return document.querySelector('input[name="jk"]:checked')?.value || "";
+        }
+
+        function clearGenderSelection() {
+            document.querySelectorAll('input[name="jk"]').forEach(input => input.checked = false);
+        }
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const nim = document.getElementById("nim").value.trim();
+            const nama = document.getElementById("nama").value.trim();
+            const alamat = document.getElementById("alamat").value.trim() || "-";
+            const jk = getSelectedGender() || "-";
+            const tanggal = tanggalSelect.value;
+            const bulan = bulanSelect.value;
+            const tahun = tahunSelect.value;
+            const ttl = `${tanggal}-${bulan}-${tahun}`;
+            const password = document.getElementById("password").value;
+
+            if (!nim || !nama) {
+                alert("NIM dan Nama wajib diisi.");
+                return;
+            }
+
+            const row = document.createElement("tr");
+            row.dataset.password = password;
+            row.dataset.jk = jk;
+            row.dataset.tanggal = tanggal;
+            row.dataset.bulan = bulan;
+            row.dataset.tahun = tahun;
+
+            row.innerHTML = `
+                <td>${nim}</td>
+                <td>${nama}</td>
+                <td>${alamat}</td>
+                <td>${jk}</td>
+                <td>${ttl}</td>
+                <td>••••••</td>
+                <td class="td-center">
+                    <button type="button" class="icon-button edit" title="Edit" onclick="editRow(this)">✏️</button>
+                    <button type="button" class="icon-button delete" title="Hapus" onclick="deleteRow(this)">🗑️</button>
+                </td>
+            `;
+
+            tableBody.appendChild(row);
+            refreshPlaceholder();
+            form.reset();
+            clearGenderSelection();
+            tanggalSelect.value = "01";
+            bulanSelect.value = "01";
+            tahunSelect.value = String(new Date().getFullYear());
+        });
+
+        function deleteRow(button) {
+            button.closest("tr")?.remove();
+            refreshPlaceholder();
+        }
+
+        function editRow(button) {
+            const row = button.closest("tr");
+            if (!row) return;
+
+            document.getElementById("nim").value = row.children[0].innerText;
+            document.getElementById("nama").value = row.children[1].innerText;
+            document.getElementById("alamat").value = row.children[2].innerText === "-" ? "" : row.children[2].innerText;
+            document.getElementById("password").value = row.dataset.password || "";
+            clearGenderSelection();
+
+            const selectedJk = row.dataset.jk;
+            if (selectedJk) {
+                const input = document.querySelector(`input[name="jk"][value="${selectedJk}"]`);
+                if (input) input.checked = true;
+            }
+
+            tanggalSelect.value = row.dataset.tanggal || "01";
+            bulanSelect.value = row.dataset.bulan || "01";
+            tahunSelect.value = row.dataset.tahun || String(new Date().getFullYear());
+
+            row.remove();
+            refreshPlaceholder();
+        }
+
+        refreshPlaceholder();
+    </script>
+</body>
+</html>
